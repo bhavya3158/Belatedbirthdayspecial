@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Video</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: black;
+      overflow: hidden;
+    }
+
+    /* Wrapper that fills screen */
+    #player-wrapper {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: black;
+    }
+
+    /* Force YouTube iframe to fill screen */
+    #player,
+    #player iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Optional unmute button */
+    #unmuteBtn {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 14px 28px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      z-index: 9999;
+      background: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="player-wrapper">
+    <div id="player"></div>
+  </div>
+
+  <button id="unmuteBtn">Tap to unmute 🔊</button>
+
+  <script>
+    // Load YouTube IFrame API
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+
+    var player;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        videoId: 'JOahZpc94oY', // YOUR VIDEO ID
+        playerVars: {
+          autoplay: 1,
+          mute: 1,              // REQUIRED for autoplay
+          controls: 0,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1
+        },
+        events: {
+          onReady: onPlayerReady,
+          onStateChange: onPlayerStateChange
+        }
+      });
+    }
+
+    function onPlayerReady() {
+      // show unmute button
+      document.getElementById("unmuteBtn").style.display = "block";
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.ENDED) {
+        window.location.href = "../no2.html";
+      }
+    }
+
+    // Unmute on user click
+    document.getElementById("unmuteBtn").addEventListener("click", () => {
+      player.unMute();
+      document.getElementById("unmuteBtn").style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
